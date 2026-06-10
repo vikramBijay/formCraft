@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-ink-50 font-sans antialiased text-ink-900 h-screen overflow-hidden; }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59,101,248,.18);
+  }
+}
+
+@layer components {
+  .field-card-selected { @apply border-brand-400 ring-2 ring-brand-200; }
+  .palette-tile { @apply flex items-center gap-2 px-2.5 py-2 rounded-lg border border-ink-200 bg-white hover:border-brand-300 hover:bg-brand-50 transition-all text-left cursor-grab active:cursor-grabbing active:scale-95 active:opacity-70; }
+  .panel-label { @apply block text-[11px] font-semibold text-ink-500 uppercase tracking-widest mb-1.5; }
+  .panel-input { @apply w-full px-3 py-2 text-sm rounded-lg border border-ink-200 focus:border-brand-400 bg-white transition-colors; }
+  .btn-primary { @apply flex items-center gap-2 px-5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors; }
+  .btn-ghost { @apply px-4 py-2 rounded-lg border border-ink-200 text-sm text-ink-600 hover:bg-ink-50 hover:border-ink-300 font-medium transition-colors; }
+  .btn-danger { @apply w-full flex items-center justify-center gap-2 py-2 px-4 rounded-lg border border-rose-200 text-rose-500 hover:bg-rose-50 text-xs font-semibold transition-colors; }
+  .scrollbar-thin::-webkit-scrollbar { width: 5px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { @apply bg-ink-300 rounded-full; }
+  .drag-ghost { @apply opacity-40 ring-2 ring-brand-400 ring-dashed; }
+  .tab-active { @apply text-brand-600 border-brand-500 font-semibold; }
+  .tab-inactive { @apply text-ink-500 border-transparent hover:text-ink-700; }
+}
+
+@keyframes slideIn { from { transform:translateX(110%); opacity:0; } to { transform:translateX(0); opacity:1; } }
+.toast-enter { animation: slideIn .3s ease forwards; }
